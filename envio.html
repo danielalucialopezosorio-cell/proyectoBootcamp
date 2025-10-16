@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K-Beauty | Envío</title>
+<style>
+:root{--blanco:#fff;--beige:#f7f3ef;--dorado:#c9b037;--negro:#222;--sombra:0 6px 14px rgba(0,0,0,0.08);}
+body{font-family:Inter,system-ui,sans-serif;background:var(--beige);margin:0;color:var(--negro);}
+header{background:var(--blanco);box-shadow:var(--sombra);position:sticky;top:0;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;}
+header h1{color:var(--dorado);}
+nav a{margin:0 8px;text-decoration:none;color:var(--negro);font-weight:600;}
+nav a:hover{color:var(--dorado);}
+main{max-width:700px;margin:auto;padding:20px;background:var(--blanco);box-shadow:var(--sombra);border-radius:12px;}
+label{display:block;margin-bottom:10px;}
+input,select{width:100%;padding:8px;margin-top:4px;border:1px solid #ccc;border-radius:6px;}
+.btn{background:var(--dorado);color:#fff;border:none;padding:10px 16px;border-radius:8px;cursor:pointer;font-weight:600;margin-top:10px;}
+.btn:hover{opacity:0.9;}
+.oculto{display:none;}
+</style>
+</head>
+<body>
+<header>
+  <h1>K-Beauty</h1>
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="productos.html">Productos</a>
+    <a href="carrito.html">Carrito</a>
+    <a href="envio.html">Envío</a>
+  </nav>
+</header>
+
+<main>
+  <h2>Datos de envío</h2>
+  <form id="formEnvio">
+    <label>Nombre completo<input type="text" id="nombre" required></label>
+    <label>Dirección<input type="text" id="direccion" required></label>
+    <label>Ciudad<input type="text" id="ciudad" required></label>
+    <label>Teléfono<input type="tel" id="telefono" required></label>
+    <label>Método de pago
+      <select id="pago" required>
+        <option value="">Seleccionar</option>
+        <option value="efectivo">Efectivo</option>
+        <option value="transferencia">Transferencia</option>
+        <option value="tarjeta">Tarjeta</option>
+      </select>
+    </label>
+
+    <!-- Sección para Transferencia -->
+    <div id="transferencia" class="oculto">
+      <label>Selecciona tu método de transferencia
+        <select id="metodoTransferencia">
+          <option value="">Seleccionar</option>
+          <option value="nequi">Nequi</option>
+        </select>
+      </label>
+      <p><em>Una vez confirmes, recibirás los datos para completar tu pago por Nequi.</em></p>
+    </div>
+
+    <!-- Sección para Tarjeta -->
+    <div id="tarjeta" class="oculto">
+      <label>Tipo de tarjeta
+        <select id="tipoTarjeta">
+          <option value="">Seleccionar</option>
+          <option>Visa</option>
+          <option>MasterCard</option>
+          <option>American Express</option>
+        </select>
+      </label>
+      <label>Número de tarjeta<input type="text" maxlength="16" placeholder="XXXX XXXX XXXX XXXX"></label>
+      <label>Nombre del titular<input type="text"></label>
+      <label>Fecha de vencimiento<input type="month"></label>
+      <label>CVV<input type="password" maxlength="3" placeholder="***"></label>
+    </div>
+
+    <p><strong>Total a pagar: </strong><span id="total"></span></p>
+    <button class="btn" type="submit">Confirmar pedido</button>
+  </form>
+  <p id="msg"></p>
+</main>
+
+<script>
+const carrito=JSON.parse(localStorage.getItem('carrito')||'[]');
+const total=carrito.reduce((t,p)=>t+p.precio,0);
+document.getElementById('total').textContent='$'+total.toLocaleString('es-CO');
+
+document.getElementById('formEnvio').addEventListener('submit',e=>{
+  e.preventDefault();
+  localStorage.removeItem('carrito');
+  document.getElementById('msg').textContent='✅ Pedido confirmado. Gracias por tu compra.';
+});
+
+// Mostrar campos según método de pago
+const pago=document.getElementById('pago');
+const transferencia=document.getElementById('transferencia');
+const tarjeta=document.getElementById('tarjeta');
+
+pago.addEventListener('change',()=>{
+  transferencia.classList.add('oculto');
+  tarjeta.classList.add('oculto');
+
+  if(pago.value==='transferencia'){
+    transferencia.classList.remove('oculto');
+  }else if(pago.value==='tarjeta'){
+    tarjeta.classList.remove('oculto');
+  }
+});
+</script>
+
+</body>
+</html>

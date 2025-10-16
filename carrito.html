@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K-Beauty | Carrito</title>
+<style>
+:root{--blanco:#fff;--beige:#f7f3ef;--dorado:#c9b037;--negro:#222;--sombra:0 6px 14px rgba(0,0,0,0.08);}
+body{font-family:Inter,system-ui,sans-serif;background:var(--beige);margin:0;color:var(--negro);}
+header{background:var(--blanco);box-shadow:var(--sombra);position:sticky;top:0;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;}
+header h1{color:var(--dorado);}
+nav a{margin:0 8px;text-decoration:none;color:var(--negro);font-weight:600;}
+nav a:hover{color:var(--dorado);}
+main{max-width:900px;margin:auto;padding:20px;}
+table{width:100%;border-collapse:collapse;background:var(--blanco);box-shadow:var(--sombra);}
+th,td{padding:10px;border-bottom:1px solid #ddd;text-align:left;}
+th{background:var(--dorado);color:var(--blanco);}
+tfoot td{font-weight:700;}
+.btn{background:var(--dorado);color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:600;}
+.btn:hover{opacity:0.9;}
+</style>
+</head>
+<body>
+<header>
+  <h1>K-Beauty</h1>
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="productos.html">Productos</a>
+    <a href="carrito.html">Carrito</a>
+    <a href="envio.html">Envío</a>
+  </nav>
+</header>
+
+<main>
+  <h2>Tu carrito</h2>
+  <table id="tablaCarrito">
+    <thead><tr><th>Producto</th><th>Precio</th><th>Acción</th></tr></thead>
+    <tbody></tbody>
+    <tfoot><tr><td>Total</td><td id="total"></td><td></td></tr></tfoot>
+  </table>
+  <br>
+  <button class="btn" id="vaciar">Vaciar carrito</button>
+</main>
+
+<script>
+const tabla=document.querySelector('#tablaCarrito tbody');
+const totalEl=document.getElementById('total');
+let carrito=JSON.parse(localStorage.getItem('carrito')||'[]');
+
+function render(){
+  tabla.innerHTML='';
+  let total=0;
+  carrito.forEach((p,i)=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${p.nombre}</td><td>$${p.precio.toLocaleString('es-CO')}</td>
+      <td><button data-i="${i}" class="btn">Eliminar</button></td>`;
+    tabla.appendChild(tr);
+    total+=p.precio;
+  });
+  totalEl.textContent='$'+total.toLocaleString('es-CO');
+  localStorage.setItem('carrito',JSON.stringify(carrito));
+}
+
+tabla.addEventListener('click',e=>{
+  if(e.target.tagName==='BUTTON'){
+    const i=e.target.dataset.i;
+    carrito.splice(i,1);
+    render();
+  }
+});
+
+document.getElementById('vaciar').addEventListener('click',()=>{
+  carrito=[];render();
+});
+
+render();
+</script>
+
+</body>
+</html>

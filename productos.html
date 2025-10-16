@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K-Beauty | Productos</title>
+<style>
+:root{
+  --blanco:#fff;
+  --beige:#f7f3ef;
+  --dorado:#c9b037;
+  --negro:#222;
+  --sombra:0 6px 14px rgba(0,0,0,0.08);
+}
+body{
+  margin:0; font-family:Inter,system-ui,sans-serif;
+  background:var(--beige); color:var(--negro);
+}
+header{
+  background:var(--blanco); box-shadow:var(--sombra); position:sticky; top:0;
+  display:flex; align-items:center; justify-content:space-between; padding:12px 24px;
+}
+header h1{font-size:1.2rem; color:var(--dorado);}
+nav a{margin:0 8px; text-decoration:none; color:var(--negro); font-weight:600;}
+nav a:hover{color:var(--dorado);}
+main{max-width:1100px; margin:auto; padding:20px;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;}
+.card{background:var(--blanco);border-radius:12px;box-shadow:var(--sombra);overflow:hidden;display:flex;flex-direction:column;}
+.card img{width:100%;height:180px;object-fit:cover;}
+.card .info{padding:12px;}
+.card .info h3{margin:0;font-size:1rem;}
+.card .info p{margin:4px 0;color:#555;}
+.btn{background:var(--dorado);color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:600;width:100%;}
+.btn:hover{opacity:0.9;}
+.like{background:none;border:none;cursor:pointer;color:var(--dorado);font-size:1.1rem;}
+</style>
+</head>
+<body>
+<header>
+  <h1>K-Beauty</h1>
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="productos.html">Productos</a>
+    <a href="carrito.html">Carrito</a>
+    <a href="envio.html">Envío</a>
+  </nav>
+</header>
+
+<main>
+  <h2>Catálogo de Productos</h2>
+  <div class="grid" id="productos"></div>
+</main>
+
+<script>
+const productos = [
+  {id:1,nombre:"",precio:25000,stock:10,img:"galeria/img1.jpg"},
+  {id:2,nombre:"",precio:42000,stock:5,img:"galeria/img2.jpg"},
+  {id:3,nombre:"",precio:39000,stock:8,img:"galeria/img3.png"},
+  {id:4,nombre:"",precio:28000,stock:15,img:"galeria/img4.jpeg"},
+  {id:5,nombre:"",precio:28000,stock:15,img:"galeria/img5.jpeg"},
+  {id:6,nombre:"",precio:28000,stock:15,img:"galeria/img6.jpg"},
+  {id:8,nombre:"",precio:28000,stock:15,img:"galeria/img7.jpg"},
+  {id:4,nombre:"",precio:28000,stock:15,img:"galeria/img8.jpg"},
+  {id:9,nombre:"",precio:28000,stock:15,img:"galeria/img9.jpg"},
+  {id:10,nombre:"",precio:28000,stock:15,img:"galeria/img10.jpg"},
+  {id:11,nombre:"",precio:28000,stock:15,img:"galeria/img11.jpg"},
+  {id:12,nombre:"",precio:28000,stock:15,img:"galeria/img12.jpg"},
+  {id:13,nombre:"",precio:28000,stock:15,img:"galeria/img13.jpg"},
+  {id:14,nombre:"",precio:28000,stock:15,img:"galeria/img14.jpeg"},
+  {id:15,nombre:"",precio:28000,stock:15,img:"galeria/img15.jpg"},
+  {id:16,nombre:"",precio:28000,stock:15,img:"galeria/img16.jpeg"},
+  {id:17,nombre:"",precio:28000,stock:15,img:"galeria/img17.jpeg"},
+  {id:18,nombre:"",precio:28000,stock:15,img:"galeria/img18.jpg"},
+  {id:19,nombre:"",precio:28000,stock:15,img:"galeria/img19.jpg"},
+  {id:20,nombre:"",precio:28000,stock:15,img:"galeria/img20.jpeg"},
+  {id:21,nombre:"",precio:28000,stock:15,img:"galeria/img21.jpeg"},
+  {id:22,nombre:"",precio:28000,stock:15,img:"galeria/img22.jpg"},
+  {id:23,nombre:"",precio:28000,stock:15,img:"galeria/img23.jpg"},
+  {id:24,nombre:"",precio:28000,stock:15,img:"galeria/img24.jpg"},
+  {id:25,nombre:"",precio:28000,stock:15,img:"galeria/img25.jpg"},
+  {id:27,nombre:"",precio:28000,stock:15,img:"galeria/img26.jpeg"},
+  {id:28,nombre:"",precio:28000,stock:15,img:"galeria/img27.jpeg"},
+  {id:29,nombre:"",precio:28000,stock:15,img:"galeria/img28.jpg"},
+  {id:30,nombre:"",precio:28000,stock:15,img:"galeria/img29.jpg"},
+  {id:31,nombre:"",precio:28000,stock:15,img:"galeria/img30.jpg"},
+  {id:32,nombre:"",precio:28000,stock:15,img:"galeria/img31.jpg"},
+  {id:33,nombre:"",precio:28000,stock:15,img:"galeria/img32.jpg"},
+  {id:34,nombre:"",precio:28000,stock:15,img:"galeria/img33.jpg"},
+  {id:35,nombre:"",precio:28000,stock:15,img:"galeria/img34.jpeg"},
+  {id:36,nombre:"",precio:28000,stock:15,img:"galeria/img35.jpeg"},
+  {id:37,nombre:"",precio:28000,stock:15,img:"galeria/img36.jpg"},
+  {id:38,nombre:"",precio:28000,stock:15,img:"galeria/img37.jpg"},
+  {id:39,nombre:"",precio:28000,stock:15,img:"galeria/img38.jpg"},
+  {id:40,nombre:"",precio:28000,stock:15,img:"galeria/img39.jpg"},
+  {id:41,nombre:"",precio:28000,stock:15,img:"galeria/img40.jpg"},
+  {id:42,nombre:"",precio:28000,stock:15,img:"galeria/img41.jpg"},
+  {id:43,nombre:"",precio:28000,stock:15,img:"galeria/img42.jpg"},
+  {id:44,nombre:"",precio:28000,stock:15,img:"galeria/img43.jpeg"},
+  {id:45,nombre:"",precio:28000,stock:15,img:"galeria/img44.jpg"},
+  {id:46,nombre:"",precio:28000,stock:15,img:"galeria/img45.jpg"},
+  {id:47,nombre:"",precio:28000,stock:15,img:"galeria/img46.jpg"},
+  {id:48,nombre:"",precio:28000,stock:15,img:"galeria/img47.jpg"},
+  {id:49,nombre:"",precio:28000,stock:15,img:"galeria/img48.jpg"},
+  {id:50,nombre:"",precio:28000,stock:15,img:"galeria/img49.jpg"},
+  {id:51,nombre:"",precio:28000,stock:15,img:"galeria/img50.jpg"},
+  {id:52,nombre:"",precio:28000,stock:15,img:"galeria/img51.jpg"},
+  {id:53,nombre:"",precio:28000,stock:15,img:"galeria/img52.jpg"},
+  {id:54,nombre:"",precio:28000,stock:15,img:"galeria/img53.webp"},
+  {id:55,nombre:"",precio:28000,stock:15,img:"galeria/img54.jpeg"},
+  {id:56,nombre:"",precio:28000,stock:15,img:"galeria/img55.webp"},
+  {id:57,nombre:"",precio:28000,stock:15,img:"galeria/img56.webp"},
+  {id:58,nombre:"",precio:28000,stock:15,img:"galeria/img57.webp"},
+  {id:59,nombre:"",precio:28000,stock:15,img:"galeria/img58.jpeg"},
+  {id:60,nombre:"",precio:28000,stock:15,img:"galeria/img59.webp"},
+  {id:61,nombre:"",precio:28000,stock:15,img:"galeria/img60.jpg"},
+  {id:62,nombre:"",precio:28000,stock:15,img:"galeria/img61.webp"},
+  {id:63,nombre:"",precio:28000,stock:15,img:"galeria/img62.webp"},
+  {id:64,nombre:"",precio:28000,stock:15,img:"galeria/img63.webp"},
+  {id:65,nombre:"",precio:28000,stock:15,img:"galeria/img64.jpg"},
+  {id:66,nombre:"",precio:28000,stock:15,img:"galeria/img65.webp"},
+  {id:67,nombre:"",precio:28000,stock:15,img:"galeria/img66.jpg"},
+  {id:68,nombre:"",precio:28000,stock:15,img:"galeria/img67.webp"},
+  {id:69,nombre:"",precio:28000,stock:15,img:"galeria/img68.webp"},
+  {id:69,nombre:"",precio:28000,stock:15,img:"galeria/img69.webp"},
+  {id:70,nombre:"",precio:28000,stock:15,img:"galeria/img70.webp"},
+  {id:71,nombre:"",precio:28000,stock:15,img:"galeria/img71.webp"},
+  {id:72,nombre:"",precio:28000,stock:15,img:"galeria/img72.webp"},
+  {id:73,nombre:"",precio:28000,stock:15,img:"galeria/img73.jpg"},
+  {id:74,nombre:"",precio:28000,stock:15,img:"galeria/img74.webp"},
+  {id:75,nombre:"",precio:28000,stock:15,img:"galeria/img75.webp"},
+  {id:76,nombre:"",precio:28000,stock:15,img:"galeria/img76.webp"},
+  {id:77,nombre:"",precio:28000,stock:15,img:"galeria/img77.jpeg"},
+  {id:78,nombre:"",precio:28000,stock:15,img:"galeria/img78.webp"},
+  {id:79,nombre:"",precio:28000,stock:15,img:"galeria/img79.webp"},
+  {id:80,nombre:"",precio:28000,stock:15,img:"galeria/img80.jpeg"},
+  {id:81,nombre:"",precio:28000,stock:15,img:"galeria/img81.jpg"},
+  {id:82,nombre:"",precio:28000,stock:15,img:"galeria/img82.webp"},
+  {id:83,nombre:"",precio:28000,stock:15,img:"galeria/img83.jpg"},
+  {id:84,nombre:"",precio:28000,stock:15,img:"galeria/img84.jpg"},
+  {id:85,nombre:"",precio:28000,stock:15,img:"galeria/img85.jpg"},
+  {id:86,nombre:"",precio:28000,stock:15,img:"galeria/img86.webp"},
+  {id:87,nombre:"",precio:28000,stock:15,img:"galeria/img87.jpg"},
+  {id:88,nombre:"",precio:28000,stock:15,img:"galeria/img88.jpg"},
+  {id:89,nombre:"",precio:28000,stock:15,img:"galeria/img89.jpeg"},
+  {id:90,nombre:"",precio:28000,stock:15,img:"galeria/img90.webp"},
+  {id:91,nombre:"",precio:28000,stock:15,img:"galeria/img91.jpg"},
+  {id:92,nombre:"",precio:28000,stock:15,img:"galeria/img92.jpg"},
+  {id:93,nombre:"",precio:28000,stock:15,img:"galeria/img93.webp"},
+  {id:94,nombre:"",precio:28000,stock:15,img:"galeria/img94.webp"},
+  {id:95,nombre:"",precio:28000,stock:15,img:"galeria/img95.webp"},
+  {id:96,nombre:"",precio:28000,stock:15,img:"galeria/img96.jpg"},
+  {id:97,nombre:"",precio:28000,stock:15,img:"galeria/img97.webp"},
+  {id:98,nombre:"",precio:28000,stock:15,img:"galeria/img98.webp"},
+  {id:99,nombre:"",precio:28000,stock:15,img:"galeria/img99.webp"},
+  {id:100,nombre:"",precio:28000,stock:15,img:"galeria/img100.jpg"},
+];
+
+const contenedor=document.getElementById('productos');
+const likes=JSON.parse(localStorage.getItem('likes')||'{}');
+const carrito=JSON.parse(localStorage.getItem('carrito')||'[]');
+
+productos.forEach(p=>{
+  const div=document.createElement('div');
+  div.className='card';
+  div.innerHTML=`
+    <img src="${p.img}" alt="${p.nombre}">
+    <div class="info">
+      <h3>${p.nombre}</h3>
+      <p>Precio: $${p.precio.toLocaleString('es-CO')}</p>
+      <p>Stock: ${p.stock}</p>
+      <button class="like" data-id="${p.id}">❤ ${likes[p.id]||0}</button>
+      <button class="btn" data-id="${p.id}">Agregar al carrito</button>
+    </div>`;
+  contenedor.appendChild(div);
+});
+
+contenedor.addEventListener('click',e=>{
+  if(e.target.classList.contains('btn')){
+    const id=parseInt(e.target.dataset.id);
+    const prod=productos.find(p=>p.id===id);
+    carrito.push(prod);
+    localStorage.setItem('carrito',JSON.stringify(carrito));
+    alert(`${prod.nombre} agregado al carrito`);
+  }
+  if(e.target.classList.contains('like')){
+    const id=e.target.dataset.id;
+    likes[id]=(likes[id]||0)+1;
+    localStorage.setItem('likes',JSON.stringify(likes));
+    e.target.textContent=`❤ ${likes[id]}`;
+  }
+});
+</script>
+
+</body>
+</html>
+

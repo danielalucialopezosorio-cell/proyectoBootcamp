@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K-Beauty | Inicio</title>
+<style>
+:root{
+  --blanco:#fff;
+  --beige:#f7f3ef;
+  --dorado:#c9b037;
+  --negro:#222;
+  --sombra:0 6px 14px rgba(0,0,0,0.08);
+}
+body{
+  margin:0; font-family:Inter,system-ui,sans-serif;
+  background:var(--beige); color:var(--negro);
+}
+header{
+  background:var(--blanco); box-shadow:var(--sombra); position:sticky; top:0;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:12px 24px; z-index:10;
+}
+header h1{font-size:1.4rem;color:var(--dorado);}
+nav a{margin:0 8px;text-decoration:none;color:var(--negro);font-weight:600;}
+nav a:hover{color:var(--dorado);}
+section{padding:40px 20px;max-width:1100px;margin:auto;}
+h2{color:var(--dorado);}
+.slider{
+  position:relative;
+  width:100%;
+  max-height:420px;
+  overflow:hidden;
+  border-radius:16px;
+  box-shadow:var(--sombra);
+}
+.slider img{
+  width:100%;
+  height:420px;
+  object-fit:cover;
+  display:none;
+}
+.slider img.active{display:block;}
+.productos-populares{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+.card{
+  background:var(--blanco);
+  border-radius:12px;
+  box-shadow:var(--sombra);
+  overflow:hidden;
+  text-align:center;
+  padding:10px;
+}
+.card img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+}
+.card h3{margin:10px 0 4px;}
+.card p{margin:0;color:#555;}
+.btn{
+  background:var(--dorado);color:#fff;border:none;
+  padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:600;
+  width:100%;margin-top:8px;
+}
+.galeria{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:16px;
+  width:100%;
+  max-width:1100px;
+}
+
+.video-container{
+  position:relative;
+}
+
+.galeria video{
+  width:100%;
+  border-radius:12px;
+  box-shadow:var(--sombra);
+  cursor:pointer;
+  transition:all .4s ease;
+}
+
+.galeria video:hover{
+  transform:scale(1.03);
+}
+
+.galeria .activo video{
+  width:100%;
+  transform:scale(1.05);
+  border:3px solid var(--dorado);
+  z-index:10;
+}
+
+.galeria .activo{
+  grid-column:span 2;
+  grid-row:span 2;
+  position:relative;
+}
+
+.btn-cerrar{
+  position:absolute;
+  top:8px;
+  right:8px;
+  background:var(--dorado);
+  color:var(--blanco);
+  border:none;
+  border-radius:50%;
+  width:36px;
+  height:36px;
+  font-size:18px;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:var(--sombra);
+  opacity:0;
+  transition:opacity .3s ease;
+  z-index:20;
+}
+.btn-cerrar:hover{background:#bfa030;}
+.activo .btn-cerrar{opacity:1;}
+footer{
+  margin-top:40px;
+  text-align:center;
+  color:#666;
+}
+.btn:hover{opacity:0.9;}
+footer{
+  background:var(--blanco);text-align:center;padding:16px;margin-top:40px;
+  box-shadow:0 -4px 12px rgba(0,0,0,0.05);
+}
+form{
+  background:var(--blanco);padding:20px;border-radius:12px;box-shadow:var(--sombra);
+  display:grid;gap:12px;max-width:500px;margin:auto;
+}
+input,textarea{
+  width:100%;padding:10px;border:1px solid #ccc;border-radius:6px;font-family:inherit;
+}
+button{
+  background:var(--dorado);color:var(--blanco);border:none;padding:10px 16px;
+  border-radius:8px;cursor:pointer;font-weight:600;
+}
+button:hover{opacity:0.9;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>K-Beauty</h1>
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="productos.html">Productos</a>
+    <a href="carrito.html">Carrito</a>
+    <a href="envio.html">Envío</a>
+  </nav>
+</header>
+
+<!-- SLIDER -->
+<section class="slider">
+  <img src="galeria\silder.png" class="active" alt="K-Beauty Banner 1">
+  <img src="galeria\silder2.jpg" alt="K-Beauty Banner 2">
+  <img src="galeria\silder3.jpg" alt="K-Beauty Banner 3">
+</section>
+
+<section>
+  <h2>Bienvenida a K-Beauty</h2>
+  <p>Descubre lo mejor de la cosmética coreana: productos naturales, texturas ligeras y resultados visibles.  
+  Vive una rutina de belleza que cuida tu piel con amor, innovación y tradición oriental.</p>
+</section>
+
+<!-- PRODUCTOS MÁS POPULARES -->
+<section>
+  <h2>Productos más populares</h2>
+</section>
+>
+<h1>🎥 Galería de Videos K-Beauty</h1>
+
+<div class="galeria" id="galeria-videos">
+  <div class="video-container">
+    <video src="galeria\Video de WhatsApp 2025-10-13 a las 15.51.52_0c0d04b4.mp4" muted loop></video>
+    <button class="btn-cerrar">✖</button>
+  </div>
+  <div class="video-container">
+    <video src="galeria\Video de WhatsApp 2025-10-13 a las 15.52.34_1265521c.mp4" muted loop></video>
+    <button class="btn-cerrar">✖</button>
+  </div>
+  <div class="video-container">
+    <video src="galeria\Video de WhatsApp 2025-10-13 a las 15.52.36_8d95f617.mp4" muted loop></video>
+    <button class="btn-cerrar">✖</button>
+  </div>
+  <div class="video-container">
+    <video src="galeria\Video de WhatsApp 2025-10-13 a las 15.52.37_7f49c62a.mp4" muted loop></video>
+    <button class="btn-cerrar">✖</button>
+  </div>
+   <div class="video-container">
+    <video src="galeria\Video de WhatsApp 2025-10-13 a las 15.52.37_71e77207.mp4" muted loop></video>
+    <button class="btn-cerrar">✖</button>
+  </div>
+   <div class="video-container">
+    <video src="galeria\Video de WhatsApp 2025-10-13 a las 15.52.37_a79b2243.mp4" muted loop></video>
+    <button class="btn-cerrar">✖</button>
+  </div>
+   <div class="video-container">
+    <video src="galeria\Video de WhatsApp 2025-10-13 a las 15.52.37_c989f7b1.mp4" muted loop></video>
+    <button class="btn-cerrar">✖</button>
+  </div>
+   <div class="video-container">
+    <video src="galeria\Video de WhatsApp 2025-10-13 a las 15.52.38_c9d3f26a.mp4" muted loop></video>
+    <button class="btn-cerrar">✖</button>
+  </div>
+   <div class="video-container">
+    <video src="galeria\Video de WhatsApp 2025-10-13 a las 16.44.24_088cb4eb.mp4" muted loop></video>
+    <button class="btn-cerrar">✖</button>
+  </div>
+   <div class="video-container">
+    <video src="galeria\Video de WhatsApp 2025-10-13 a las 16.44.24_4325d7a0.mp4" muted loop></video>
+    <button class="btn-cerrar">✖</button>
+  </div>
+   <div class="video-container">
+    <video src="galeria\Video de WhatsApp 2025-10-13 a las 16.44.24_186069fb.mp4" muted loop></video>
+    <button class="btn-cerrar">✖</button>
+  </div>
+  <div class="video-container">
+    <video src="galeria\Video de WhatsApp 2025-10-13 a las 21.11.19_59fac3ed.mp4" muted loop></video>
+    <button class="btn-cerrar">✖</button>
+  </div>
+</div>
+<footer>
+  © 2025 K-Beauty | Galería interactiva
+</footer>
+
+<script>
+const contenedores = document.querySelectorAll('.video-container');
+const videos = document.querySelectorAll('.video-container video');
+const botonesCerrar = document.querySelectorAll('.btn-cerrar');
+
+// Reproducir todos los videos en silencio al inicio
+window.addEventListener('DOMContentLoaded',()=>{
+  videos.forEach(v=>{
+    v.play();
+  });
+});
+
+// Al hacer clic en un video → ampliarlo y activar sonido
+videos.forEach((video, i)=>{
+  video.addEventListener('click',()=>{
+    contenedores.forEach(c=>{
+      c.classList.remove('activo');
+      c.querySelector('video').muted = true;
+    });
+    contenedores[i].classList.add('activo');
+    video.muted = false;
+    video.currentTime = 0;
+    video.play();
+  });
+});
+
+// Al hacer clic en ✖ → volver al modo normal
+botonesCerrar.forEach((btn, i)=>{
+  btn.addEventListener('click',(e)=>{
+    e.stopPropagation(); // evita que el clic en video también se active
+    contenedores[i].classList.remove('activo');
+    videos[i].muted = true;
+  });
+});
+</script>
+
+</body>
+</html>
+
